@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-11-26T00:00:00.000Z" agent="ChargeSync" version="24.7.17">
+  <diagram id="dfd_level_2_-_reservation_management" name="DFD Level 2 - Reservation Management">
+    <mxGraphModel dx="1200" dy="850" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="ChargeSync — DFD Level 2 (Decomposition of Process 2.0: Reservation Management)" style="text;html=1;align=center;verticalAlign=middle;fontSize=16;fontStyle=1;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="20" y="14" width="1129" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="EXT_USER" value="EV User" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#0369a1;strokeWidth=2;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="290" width="120" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="P21" value="2.1
+Receive Reservation
+Request" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;fillColor=#ecfdf5;strokeColor=#059669;strokeWidth=2;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="230" y="110" width="165" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="P22" value="2.2
+Validate User,
+Charger &amp; Time" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;fillColor=#ecfdf5;strokeColor=#059669;strokeWidth=2;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="475" y="110" width="165" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="P23" value="2.3
+Check Charger
+Availability" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;fillColor=#ecfdf5;strokeColor=#059669;strokeWidth=2;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="720" y="110" width="165" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="P24" value="2.4
+Check Existing
+Reservations (GiST)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;fillColor=#ecfdf5;strokeColor=#059669;strokeWidth=2;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="720" y="320" width="175" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="P25" value="2.5
+Create Reservation
+Record" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;fillColor=#ecfdf5;strokeColor=#059669;strokeWidth=2;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="475" y="480" width="165" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="P26" value="2.6
+Return Confirmation
+or Rejection" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;fillColor=#ecfdf5;strokeColor=#059669;strokeWidth=2;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="230" y="480" width="165" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="D1" value="D1 | USER" style="shape=partialRectangle;whiteSpace=wrap;html=1;left=1;right=0;top=1;bottom=1;fillColor=#fef9c3;strokeColor=#a16207;strokeWidth=1.5;fontStyle=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="475" y="250" width="165" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="D5" value="D5 | CHARGER" style="shape=partialRectangle;whiteSpace=wrap;html=1;left=1;right=0;top=1;bottom=1;fillColor=#fef9c3;strokeColor=#a16207;strokeWidth=1.5;fontStyle=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="965" y="127" width="165" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="D6" value="D6 | RESERVATION" style="shape=partialRectangle;whiteSpace=wrap;html=1;left=1;right=0;top=1;bottom=1;fillColor=#fef9c3;strokeColor=#a16207;strokeWidth=1.5;fontStyle=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="955" y="497" width="175" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="F1" value="User_ID, Charger_ID,
+Start_Time, End_Time" style="endArrow=classic;html=1;rounded=1;strokeColor=#334155;strokeWidth=1.4;fontSize=9.5;" edge="1" parent="1" source="EXT_USER" target="P21">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="F2" value="Parsed Request" style="endArrow=classic;html=1;rounded=1;strokeColor=#334155;strokeWidth=1.4;fontSize=9.5;" edge="1" parent="1" source="P21" target="P22">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="F3" value="User Record" style="endArrow=classic;html=1;rounded=1;strokeColor=#334155;strokeWidth=1.4;fontSize=9.5;" edge="1" parent="1" source="D1" target="P22">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="F4" value="Valid Request
+(End &gt; Start)" style="endArrow=classic;html=1;rounded=1;strokeColor=#334155;strokeWidth=1.4;fontSize=9.5;" edge="1" parent="1" source="P22" target="P23">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="F5" value="Validation Error" style="endArrow=classic;html=1;rounded=1;strokeColor=#334155;strokeWidth=1.4;fontSize=9.5;" edge="1" parent="1" source="P22" target="P26">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="F6" value="Charger Status" style="endArrow=classic;html=1;rounded=1;strokeColor=#334155;strokeWidth=1.4;fontSize=9.5;" edge="1" parent="1" source="D5" target="P23">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="F7" value="Charger Available" style="endArrow=classic;html=1;rounded=1;strokeColor=#334155;strokeWidth=1.4;fontSize=9.5;" edge="1" parent="1" source="P23" target="P24">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="F8" value="Charger Faulty /
+Maintenance" style="endArrow=classic;html=1;rounded=1;strokeColor=#334155;strokeWidth=1.4;fontSize=9.5;" edge="1" parent="1" source="P23" target="P26">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="F9" value="Active Slot Ranges" style="endArrow=classic;html=1;rounded=1;strokeColor=#334155;strokeWidth=1.4;fontSize=9.5;" edge="1" parent="1" source="D6" target="P24">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="F10" value="No Overlap Confirmed" style="endArrow=classic;html=1;rounded=1;strokeColor=#334155;strokeWidth=1.4;fontSize=9.5;" edge="1" parent="1" source="P24" target="P25">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="F11" value="409 Conflict
+(Double-Booking)" style="endArrow=classic;html=1;rounded=1;strokeColor=#334155;strokeWidth=1.4;fontSize=9.5;" edge="1" parent="1" source="P24" target="P26">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="F12" value="INSERT Confirmed
+Reservation" style="endArrow=classic;html=1;rounded=1;strokeColor=#334155;strokeWidth=1.4;fontSize=9.5;" edge="1" parent="1" source="P25" target="D6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="F13" value="Reservation_ID &amp;
+Booking Details" style="endArrow=classic;html=1;rounded=1;strokeColor=#334155;strokeWidth=1.4;fontSize=9.5;" edge="1" parent="1" source="P25" target="P26">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="F14" value="Confirmation or
+Error Message" style="endArrow=classic;html=1;rounded=1;strokeColor=#334155;strokeWidth=1.4;fontSize=9.5;" edge="1" parent="1" source="P26" target="EXT_USER">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

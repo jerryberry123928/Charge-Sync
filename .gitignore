@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Node / Frontend
+node_modules/
+dist/
+
+# Environment & OS
+.env
+.DS_Store
+*.tmp.html

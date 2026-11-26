@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1169" height="827" viewBox="0 0 1169 827">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/></marker><marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7"/></marker></defs>
+<rect width="1169" height="827" fill="#ffffff"/>
+<line x1="165.0" y1="202.0" x2="585.0" y2="390.0" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="323.0" y="287.0" width="104" height="20" rx="4" fill="#ffffff" fill-opacity="0.9"/>
+<text x="375.0" y="299.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#1e293b">Registration, Vehicle Info, Reservation &amp; Session Requests</text>
+<line x1="585.0" y1="390.0" x2="165.0" y2="202.0" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="323.0" y="287.0" width="104" height="20" rx="4" fill="#ffffff" fill-opacity="0.9"/>
+<text x="375.0" y="299.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#1e293b">Booking Confirmation, Session Receipt &amp; Charger Status</text>
+<line x1="995.0" y1="202.0" x2="585.0" y2="390.0" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="738.0" y="287.0" width="104" height="20" rx="4" fill="#ffffff" fill-opacity="0.9"/>
+<text x="790.0" y="299.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#1e293b">Station/Charger Config, Maintenance Actions</text>
+<line x1="585.0" y1="390.0" x2="995.0" y2="202.0" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="738.0" y="287.0" width="104" height="20" rx="4" fill="#ffffff" fill-opacity="0.9"/>
+<text x="790.0" y="299.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#1e293b">Demand Forecasts, Failure Risk Alerts &amp; Revenue Reports</text>
+<line x1="585.0" y1="390.0" x2="165.0" y2="592.0" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="323.0" y="482.0" width="104" height="20" rx="4" fill="#ffffff" fill-opacity="0.9"/>
+<text x="375.0" y="494.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#1e293b">Payment Authorization Request</text>
+<line x1="165.0" y1="592.0" x2="585.0" y2="390.0" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="323.0" y="482.0" width="104" height="20" rx="4" fill="#ffffff" fill-opacity="0.9"/>
+<text x="375.0" y="494.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#1e293b">Payment Status &amp; Tx Confirmation</text>
+<line x1="1000.0" y1="592.0" x2="585.0" y2="390.0" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="740.5" y="482.0" width="104" height="20" rx="4" fill="#ffffff" fill-opacity="0.9"/>
+<text x="792.5" y="494.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#1e293b">JSONB Sensor Telemetry (Voltage, Current, Temp, Faults)</text>
+<line x1="585.0" y1="390.0" x2="1000.0" y2="592.0" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="740.5" y="482.0" width="104" height="20" rx="4" fill="#ffffff" fill-opacity="0.9"/>
+<text x="792.5" y="494.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#1e293b">Start/Stop Session Control &amp; Anomaly Flag Status</text>
+<text x="584.5" y="37.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#0f172a">ChargeSync — DFD Level 0 (Context Diagram)</text>
+<ellipse cx="585.0" cy="390.0" rx="130.0" ry="100.0" fill="#ecfdf5" stroke="#059669" stroke-width="2.5"/>
+<text x="585.0" y="394.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a">0.0 ChargeSync EV Charging &amp; AI Predictive Maintenance System</text>
+<rect x="80.0" y="170.0" width="170.0" height="64.0" rx="2" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+<text x="165.0" y="206.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#0f172a">EV User</text>
+<rect x="910.0" y="170.0" width="170.0" height="64.0" rx="2" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+<text x="995.0" y="206.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#0f172a">Station Operator</text>
+<rect x="80.0" y="560.0" width="170.0" height="64.0" rx="2" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+<text x="165.0" y="596.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#0f172a">Payment Gateway (Simulated)</text>
+<rect x="910.0" y="560.0" width="180.0" height="64.0" rx="2" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+<text x="1000.0" y="596.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#0f172a">Charger Hardware / Telemetry Source</text>
+</svg>

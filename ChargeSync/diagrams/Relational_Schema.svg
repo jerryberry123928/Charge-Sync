@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1169" height="827" viewBox="0 0 1169 827">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/></marker><marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7"/></marker></defs>
+<rect width="1169" height="827" fill="#ffffff"/>
+<line x1="145.0" y1="298.0" x2="145.0" y2="122.0" stroke="#0284c7" stroke-width="1.4" marker-end="url(#arrowBlue)"/>
+<rect x="93.0" y="201.0" width="104" height="20" rx="4" fill="#ffffff" fill-opacity="0.9"/>
+<text x="145.0" y="213.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#1e293b">User_ID</text>
+<line x1="155.0" y1="496.0" x2="145.0" y2="122.0" stroke="#0284c7" stroke-width="1.4" marker-end="url(#arrowBlue)"/>
+<rect x="98.0" y="300.0" width="104" height="20" rx="4" fill="#ffffff" fill-opacity="0.9"/>
+<text x="150.0" y="312.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#1e293b">User_ID</text>
+<line x1="530.0" y1="336.0" x2="525.0" y2="122.0" stroke="#0284c7" stroke-width="1.4" marker-end="url(#arrowBlue)"/>
+<rect x="475.5" y="220.0" width="104" height="20" rx="4" fill="#ffffff" fill-opacity="0.9"/>
+<text x="527.5" y="232.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#1e293b">Station_ID</text>
+<line x1="530.0" y1="576.0" x2="145.0" y2="122.0" stroke="#0284c7" stroke-width="1.4" marker-end="url(#arrowBlue)"/>
+<rect x="285.5" y="340.0" width="104" height="20" rx="4" fill="#ffffff" fill-opacity="0.9"/>
+<text x="337.5" y="352.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#1e293b">User_ID</text>
+<line x1="530.0" y1="576.0" x2="530.0" y2="336.0" stroke="#0284c7" stroke-width="1.4" marker-end="url(#arrowBlue)"/>
+<rect x="478.0" y="447.0" width="104" height="20" rx="4" fill="#ffffff" fill-opacity="0.9"/>
+<text x="530.0" y="459.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#1e293b">Charger_ID</text>
+<line x1="950.0" y1="146.0" x2="155.0" y2="496.0" stroke="#0284c7" stroke-width="1.4" marker-end="url(#arrowBlue)"/>
+<rect x="500.5" y="312.0" width="104" height="20" rx="4" fill="#ffffff" fill-opacity="0.9"/>
+<text x="552.5" y="324.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#1e293b">Vehicle_ID</text>
+<line x1="950.0" y1="146.0" x2="530.0" y2="336.0" stroke="#0284c7" stroke-width="1.4" marker-end="url(#arrowBlue)"/>
+<rect x="688.0" y="232.0" width="104" height="20" rx="4" fill="#ffffff" fill-opacity="0.9"/>
+<text x="740.0" y="244.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#1e293b">Charger_ID</text>
+<line x1="950.0" y1="396.0" x2="950.0" y2="146.0" stroke="#0284c7" stroke-width="1.4" marker-end="url(#arrowBlue)"/>
+<rect x="898.0" y="262.0" width="104" height="20" rx="4" fill="#ffffff" fill-opacity="0.9"/>
+<text x="950.0" y="274.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#1e293b">Session_ID (1:1)</text>
+<line x1="955.0" y1="624.0" x2="530.0" y2="336.0" stroke="#0284c7" stroke-width="1.4" marker-end="url(#arrowBlue)"/>
+<rect x="690.5" y="471.0" width="104" height="20" rx="4" fill="#ffffff" fill-opacity="0.9"/>
+<text x="742.5" y="483.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#1e293b">Charger_ID</text>
+<line x1="955.0" y1="624.0" x2="950.0" y2="146.0" stroke="#0284c7" stroke-width="1.4" marker-end="url(#arrowBlue)"/>
+<rect x="900.5" y="376.0" width="104" height="20" rx="4" fill="#ffffff" fill-opacity="0.9"/>
+<text x="952.5" y="388.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#1e293b">Session_ID</text>
+<text x="584.5" y="32.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">ChargeSync — Relational Schema Diagram (9 Core Relations in 3NF)</text>
+<rect x="40.0" y="60.0" width="210.0" height="28" rx="4" fill="#0f172a" stroke="#0f172a" stroke-width="1.5"/>
+<rect x="40.0" y="88.0" width="210.0" height="96.0" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+<text x="145.0" y="78.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#ffffff">USER</text>
+<rect x="40.0" y="88.0" width="210.0" height="24.0" fill="#fef9c3" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="48.0" y="104.0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#0f172a" text-decoration="underline">PK  User_ID</text>
+<rect x="40.0" y="112.0" width="210.0" height="24.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="48.0" y="128.0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="500" fill="#0f172a">    Fname</text>
+<rect x="40.0" y="136.0" width="210.0" height="24.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="48.0" y="152.0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="500" fill="#0f172a">    Lname</text>
+<rect x="40.0" y="160.0" width="210.0" height="24.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="48.0" y="176.0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="500" fill="#0f172a">    Email (UNIQUE)</text>
+<rect x="40.0" y="260.0" width="210.0" height="28" rx="4" fill="#0f172a" stroke="#0f172a" stroke-width="1.5"/>
+<rect x="40.0" y="288.0" width="210.0" height="48.0" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+<text x="145.0" y="278.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#ffffff">USER_PHONE</text>
+<rect x="40.0" y="288.0" width="210.0" height="24.0" fill="#fef9c3" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="48.0" y="304.0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#0f172a" text-decoration="underline">PK,FK User_ID -&gt; USER</text>
+<rect x="40.0" y="312.0" width="210.0" height="24.0" fill="#fef9c3" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="48.0" y="328.0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#0f172a" text-decoration="underline">PK  Phone_No</text>
+<rect x="40.0" y="410.0" width="230.0" height="28" rx="4" fill="#0f172a" stroke="#0f172a" stroke-width="1.5"/>
+<rect x="40.0" y="438.0" width="230.0" height="144.0" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+<text x="155.0" y="428.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#ffffff">VEHICLE</text>
+<rect x="40.0" y="438.0" width="230.0" height="24.0" fill="#fef9c3" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="48.0" y="454.0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#0f172a" text-decoration="underline">PK  Vehicle_ID</text>
+<rect x="40.0" y="462.0" width="230.0" height="24.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="48.0" y="478.0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="500" fill="#0f172a">    License_Plate (UNIQUE)</text>
+<rect x="40.0" y="486.0" width="230.0" height="24.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="48.0" y="502.0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="500" fill="#0f172a">    Make_Model</text>
+<rect x="40.0" y="510.0" width="230.0" height="24.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="48.0" y="526.0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="500" fill="#0f172a">    Battery_Cap_kWh</text>
+<rect x="40.0" y="534.0" width="230.0" height="24.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="48.0" y="550.0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="500" fill="#0f172a">    Connector_Type</text>
+<rect x="40.0" y="558.0" width="230.0" height="24.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="48.0" y="574.0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="500" fill="#0f172a">FK  User_ID -&gt; USER</text>
+<rect x="410.0" y="60.0" width="230.0" height="28" rx="4" fill="#0f172a" stroke="#0f172a" stroke-width="1.5"/>
+<rect x="410.0" y="88.0" width="230.0" height="96.0" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+<text x="525.0" y="78.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#ffffff">STATION</text>
+<rect x="410.0" y="88.0" width="230.0" height="24.0" fill="#fef9c3" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="418.0" y="104.0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#0f172a" text-decoration="underline">PK  Station_ID</text>
+<rect x="410.0" y="112.0" width="230.0" height="24.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="418.0" y="128.0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="500" fill="#0f172a">    Station_Name (UNIQUE)</text>
+<rect x="410.0" y="136.0" width="230.0" height="24.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="418.0" y="152.0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="500" fill="#0f172a">    Location</text>
+<rect x="410.0" y="160.0" width="230.0" height="24.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="418.0" y="176.0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="500" fill="#0f172a">    Forecast_Load_kW</text>
+<rect x="410.0" y="250.0" width="240.0" height="28" rx="4" fill="#0f172a" stroke="#0f172a" stroke-width="1.5"/>
+<rect x="410.0" y="278.0" width="240.0" height="144.0" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+<text x="530.0" y="268.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#ffffff">CHARGER</text>
+<rect x="410.0" y="278.0" width="240.0" height="24.0" fill="#fef9c3" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="418.0" y="294.0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#0f172a" text-decoration="underline">PK  Charger_ID</text>
+<rect x="410.0" y="302.0" width="240.0" height="24.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="418.0" y="318.0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="500" fill="#0f172a">    Hardware_Model</text>
+<rect x="410.0" y="326.0" width="240.0" height="24.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="418.0" y="342.0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="500" fill="#0f172a">    Max_Power_kW</text>
+<rect x="410.0" y="350.0" width="240.0" height="24.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="418.0" y="366.0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="500" fill="#0f172a">    Status</text>
+<rect x="410.0" y="374.0" width="240.0" height="24.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="418.0" y="390.0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="500" fill="#0f172a">    Failure_Prob_Score</text>
+<rect x="410.0" y="398.0" width="240.0" height="24.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="418.0" y="414.0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="500" fill="#0f172a">FK  Station_ID -&gt; STATION</text>
+<rect x="410.0" y="490.0" width="240.0" height="28" rx="4" fill="#0f172a" stroke="#0f172a" stroke-width="1.5"/>
+<rect x="410.0" y="518.0" width="240.0" height="144.0" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+<text x="530.0" y="508.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#ffffff">RESERVATION</text>
+<rect x="410.0" y="518.0" width="240.0" height="24.0" fill="#fef9c3" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="418.0" y="534.0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#0f172a" text-decoration="underline">PK  Reservation_ID</text>
+<rect x="410.0" y="542.0" width="240.0" height="24.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="418.0" y="558.0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="500" fill="#0f172a">FK  User_ID -&gt; USER</text>
+<rect x="410.0" y="566.0" width="240.0" height="24.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="418.0" y="582.0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="500" fill="#0f172a">FK  Charger_ID -&gt; CHARGER</text>
+<rect x="410.0" y="590.0" width="240.0" height="24.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="418.0" y="606.0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="500" fill="#0f172a">    Start_Time</text>
+<rect x="410.0" y="614.0" width="240.0" height="24.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="418.0" y="630.0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="500" fill="#0f172a">    End_Time</text>
+<rect x="410.0" y="638.0" width="240.0" height="24.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="418.0" y="654.0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="500" fill="#0f172a">    Status</text>
+<rect x="820.0" y="60.0" width="260.0" height="28" rx="4" fill="#0f172a" stroke="#0f172a" stroke-width="1.5"/>
+<rect x="820.0" y="88.0" width="260.0" height="144.0" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+<text x="950.0" y="78.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#ffffff">CHARGING_SESSION</text>
+<rect x="820.0" y="88.0" width="260.0" height="24.0" fill="#fef9c3" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="828.0" y="104.0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#0f172a" text-decoration="underline">PK  Session_ID</text>
+<rect x="820.0" y="112.0" width="260.0" height="24.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="828.0" y="128.0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="500" fill="#0f172a">    Start_Time</text>
+<rect x="820.0" y="136.0" width="260.0" height="24.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="828.0" y="152.0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="500" fill="#0f172a">    End_Time</text>
+<rect x="820.0" y="160.0" width="260.0" height="24.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="828.0" y="176.0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="500" fill="#0f172a">    Units_Consumed_kWh</text>
+<rect x="820.0" y="184.0" width="260.0" height="24.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="828.0" y="200.0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="500" fill="#0f172a">FK  Vehicle_ID -&gt; VEHICLE</text>
+<rect x="820.0" y="208.0" width="260.0" height="24.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="828.0" y="224.0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="500" fill="#0f172a">FK  Charger_ID -&gt; CHARGER</text>
+<rect x="820.0" y="310.0" width="260.0" height="28" rx="4" fill="#0f172a" stroke="#0f172a" stroke-width="1.5"/>
+<rect x="820.0" y="338.0" width="260.0" height="144.0" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+<text x="950.0" y="328.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#ffffff">PAYMENT</text>
+<rect x="820.0" y="338.0" width="260.0" height="24.0" fill="#fef9c3" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="828.0" y="354.0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#0f172a" text-decoration="underline">PK  Payment_ID</text>
+<rect x="820.0" y="362.0" width="260.0" height="24.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="828.0" y="378.0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="500" fill="#0f172a">    Amount</text>
+<rect x="820.0" y="386.0" width="260.0" height="24.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="828.0" y="402.0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="500" fill="#0f172a">    Payment_Method</text>
+<rect x="820.0" y="410.0" width="260.0" height="24.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="828.0" y="426.0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="500" fill="#0f172a">    Payment_Status</text>
+<rect x="820.0" y="434.0" width="260.0" height="24.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="828.0" y="450.0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="500" fill="#0f172a">    Tx_Timestamp</text>
+<rect x="820.0" y="458.0" width="260.0" height="24.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="828.0" y="474.0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="500" fill="#0f172a">FK  Session_ID (UNIQUE) -&gt; SESSION</text>
+<rect x="820.0" y="550.0" width="270.0" height="28" rx="4" fill="#0f172a" stroke="#0f172a" stroke-width="1.5"/>
+<rect x="820.0" y="578.0" width="270.0" height="120.0" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+<text x="955.0" y="568.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#ffffff">CHARGER_TELEMETRY</text>
+<rect x="820.0" y="578.0" width="270.0" height="24.0" fill="#fef9c3" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="828.0" y="594.0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#0f172a" text-decoration="underline">PK,FK Charger_ID -&gt; CHARGER</text>
+<rect x="820.0" y="602.0" width="270.0" height="24.0" fill="#fef9c3" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="828.0" y="618.0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#0f172a" text-decoration="underline">PK  Recorded_At</text>
+<rect x="820.0" y="626.0" width="270.0" height="24.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="828.0" y="642.0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="500" fill="#0f172a">FK  Session_ID -&gt; CHARGING_SESSION</text>
+<rect x="820.0" y="650.0" width="270.0" height="24.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="828.0" y="666.0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="500" fill="#0f172a">    Sensor_Payload_JSONB (GIN)</text>
+<rect x="820.0" y="674.0" width="270.0" height="24.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="828.0" y="690.0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="500" fill="#0f172a">    Is_Anomaly_Flag</text>
+</svg>

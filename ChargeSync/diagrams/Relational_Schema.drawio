@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-11-26T00:00:00.000Z" agent="ChargeSync" version="24.7.17">
+  <diagram id="relational_schema" name="Relational Schema">
+    <mxGraphModel dx="1200" dy="850" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="ChargeSync — Relational Schema Diagram (9 Core Relations in 3NF)" style="text;html=1;align=center;verticalAlign=middle;fontSize=16;fontStyle=1;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="20" y="12" width="1129" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="T_USER" value="USER" style="shape=table;startSize=28;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=1;fontStyle=1;align=center;resizeLast=1;fillColor=#0f172a;fontColor=#ffffff;strokeColor=#0f172a;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="60" width="210" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="T_USER_r0" value="PK  User_ID" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#fef9c3;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=10;fontColor=#0f172a;fontStyle=5;align=left;spacingLeft=8;" vertex="1" parent="T_USER">
+          <mxGeometry y="28" width="210" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="T_USER_r1" value="    Fname" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=10;fontColor=#0f172a;align=left;spacingLeft=8;" vertex="1" parent="T_USER">
+          <mxGeometry y="52" width="210" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="T_USER_r2" value="    Lname" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=10;fontColor=#0f172a;align=left;spacingLeft=8;" vertex="1" parent="T_USER">
+          <mxGeometry y="76" width="210" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="T_USER_r3" value="    Email (UNIQUE)" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=10;fontColor=#0f172a;align=left;spacingLeft=8;" vertex="1" parent="T_USER">
+          <mxGeometry y="100" width="210" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="T_PHONE" value="USER_PHONE" style="shape=table;startSize=28;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=1;fontStyle=1;align=center;resizeLast=1;fillColor=#0f172a;fontColor=#ffffff;strokeColor=#0f172a;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="260" width="210" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="T_PHONE_r0" value="PK,FK User_ID -&gt; USER" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#fef9c3;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=10;fontColor=#0f172a;fontStyle=5;align=left;spacingLeft=8;" vertex="1" parent="T_PHONE">
+          <mxGeometry y="28" width="210" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="T_PHONE_r1" value="PK  Phone_No" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#fef9c3;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=10;fontColor=#0f172a;fontStyle=5;align=left;spacingLeft=8;" vertex="1" parent="T_PHONE">
+          <mxGeometry y="52" width="210" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="T_VEHICLE" value="VEHICLE" style="shape=table;startSize=28;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=1;fontStyle=1;align=center;resizeLast=1;fillColor=#0f172a;fontColor=#ffffff;strokeColor=#0f172a;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="410" width="230" height="172" as="geometry" />
+        </mxCell>
+        <mxCell id="T_VEHICLE_r0" value="PK  Vehicle_ID" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#fef9c3;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=10;fontColor=#0f172a;fontStyle=5;align=left;spacingLeft=8;" vertex="1" parent="T_VEHICLE">
+          <mxGeometry y="28" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="T_VEHICLE_r1" value="    License_Plate (UNIQUE)" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=10;fontColor=#0f172a;align=left;spacingLeft=8;" vertex="1" parent="T_VEHICLE">
+          <mxGeometry y="52" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="T_VEHICLE_r2" value="    Make_Model" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=10;fontColor=#0f172a;align=left;spacingLeft=8;" vertex="1" parent="T_VEHICLE">
+          <mxGeometry y="76" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="T_VEHICLE_r3" value="    Battery_Cap_kWh" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=10;fontColor=#0f172a;align=left;spacingLeft=8;" vertex="1" parent="T_VEHICLE">
+          <mxGeometry y="100" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="T_VEHICLE_r4" value="    Connector_Type" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=10;fontColor=#0f172a;align=left;spacingLeft=8;" vertex="1" parent="T_VEHICLE">
+          <mxGeometry y="124" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="T_VEHICLE_r5" value="FK  User_ID -&gt; USER" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=10;fontColor=#0f172a;align=left;spacingLeft=8;" vertex="1" parent="T_VEHICLE">
+          <mxGeometry y="148" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="T_STATION" value="STATION" style="shape=table;startSize=28;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=1;fontStyle=1;align=center;resizeLast=1;fillColor=#0f172a;fontColor=#ffffff;strokeColor=#0f172a;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="410" y="60" width="230" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="T_STATION_r0" value="PK  Station_ID" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#fef9c3;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=10;fontColor=#0f172a;fontStyle=5;align=left;spacingLeft=8;" vertex="1" parent="T_STATION">
+          <mxGeometry y="28" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="T_STATION_r1" value="    Station_Name (UNIQUE)" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=10;fontColor=#0f172a;align=left;spacingLeft=8;" vertex="1" parent="T_STATION">
+          <mxGeometry y="52" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="T_STATION_r2" value="    Location" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=10;fontColor=#0f172a;align=left;spacingLeft=8;" vertex="1" parent="T_STATION">
+          <mxGeometry y="76" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="T_STATION_r3" value="    Forecast_Load_kW" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=10;fontColor=#0f172a;align=left;spacingLeft=8;" vertex="1" parent="T_STATION">
+          <mxGeometry y="100" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="T_CHARGER" value="CHARGER" style="shape=table;startSize=28;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=1;fontStyle=1;align=center;resizeLast=1;fillColor=#0f172a;fontColor=#ffffff;strokeColor=#0f172a;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="410" y="250" width="240" height="172" as="geometry" />
+        </mxCell>
+        <mxCell id="T_CHARGER_r0" value="PK  Charger_ID" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#fef9c3;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=10;fontColor=#0f172a;fontStyle=5;align=left;spacingLeft=8;" vertex="1" parent="T_CHARGER">
+          <mxGeometry y="28" width="240" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="T_CHARGER_r1" value="    Hardware_Model" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=10;fontColor=#0f172a;align=left;spacingLeft=8;" vertex="1" parent="T_CHARGER">
+          <mxGeometry y="52" width="240" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="T_CHARGER_r2" value="    Max_Power_kW" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=10;fontColor=#0f172a;align=left;spacingLeft=8;" vertex="1" parent="T_CHARGER">
+          <mxGeometry y="76" width="240" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="T_CHARGER_r3" value="    Status" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=10;fontColor=#0f172a;align=left;spacingLeft=8;" vertex="1" parent="T_CHARGER">
+          <mxGeometry y="100" width="240" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="T_CHARGER_r4" value="    Failure_Prob_Score" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=10;fontColor=#0f172a;align=left;spacingLeft=8;" vertex="1" parent="T_CHARGER">
+          <mxGeometry y="124" width="240" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="T_CHARGER_r5" value="FK  Station_ID -&gt; STATION" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=10;fontColor=#0f172a;align=left;spacingLeft=8;" vertex="1" parent="T_CHARGER">
+          <mxGeometry y="148" width="240" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="T_RES" value="RESERVATION" style="shape=table;startSize=28;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=1;fontStyle=1;align=center;resizeLast=1;fillColor=#0f172a;fontColor=#ffffff;strokeColor=#0f172a;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="410" y="490" width="240" height="172" as="geometry" />
+        </mxCell>
+        <mxCell id="T_RES_r0" value="PK  Reservation_ID" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#fef9c3;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=10;fontColor=#0f172a;fontStyle=5;align=left;spacingLeft=8;" vertex="1" parent="T_RES">
+          <mxGeometry y="28" width="240" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="T_RES_r1" value="FK  User_ID -&gt; USER" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=10;fontColor=#0f172a;align=left;spacingLeft=8;" vertex="1" parent="T_RES">
+          <mxGeometry y="52" width="240" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="T_RES_r2" value="FK  Charger_ID -&gt; CHARGER" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=10;fontColor=#0f172a;align=left;spacingLeft=8;" vertex="1" parent="T_RES">
+          <mxGeometry y="76" width="240" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="T_RES_r3" value="    Start_Time" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=10;fontColor=#0f172a;align=left;spacingLeft=8;" vertex="1" parent="T_RES">
+          <mxGeometry y="100" width="240" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="T_RES_r4" value="    End_Time" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=10;fontColor=#0f172a;align=left;spacingLeft=8;" vertex="1" parent="T_RES">
+          <mxGeometry y="124" width="240" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="T_RES_r5" value="    Status" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=10;fontColor=#0f172a;align=left;spacingLeft=8;" vertex="1" parent="T_RES">
+          <mxGeometry y="148" width="240" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="T_SESSION" value="CHARGING_SESSION" style="shape=table;startSize=28;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=1;fontStyle=1;align=center;resizeLast=1;fillColor=#0f172a;fontColor=#ffffff;strokeColor=#0f172a;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="820" y="60" width="260" height="172" as="geometry" />
+        </mxCell>
+        <mxCell id="T_SESSION_r0" value="PK  Session_ID" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#fef9c3;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=10;fontColor=#0f172a;fontStyle=5;align=left;spacingLeft=8;" vertex="1" parent="T_SESSION">
+          <mxGeometry y="28" width="260" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="T_SESSION_r1" value="    Start_Time" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=10;fontColor=#0f172a;align=left;spacingLeft=8;" vertex="1" parent="T_SESSION">
+          <mxGeometry y="52" width="260" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="T_SESSION_r2" value="    End_Time" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=10;fontColor=#0f172a;align=left;spacingLeft=8;" vertex="1" parent="T_SESSION">
+          <mxGeometry y="76" width="260" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="T_SESSION_r3" value="    Units_Consumed_kWh" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=10;fontColor=#0f172a;align=left;spacingLeft=8;" vertex="1" parent="T_SESSION">
+          <mxGeometry y="100" width="260" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="T_SESSION_r4" value="FK  Vehicle_ID -&gt; VEHICLE" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=10;fontColor=#0f172a;align=left;spacingLeft=8;" vertex="1" parent="T_SESSION">
+          <mxGeometry y="124" width="260" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="T_SESSION_r5" value="FK  Charger_ID -&gt; CHARGER" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=10;fontColor=#0f172a;align=left;spacingLeft=8;" vertex="1" parent="T_SESSION">
+          <mxGeometry y="148" width="260" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="T_PAYMENT" value="PAYMENT" style="shape=table;startSize=28;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=1;fontStyle=1;align=center;resizeLast=1;fillColor=#0f172a;fontColor=#ffffff;strokeColor=#0f172a;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="820" y="310" width="260" height="172" as="geometry" />
+        </mxCell>
+        <mxCell id="T_PAYMENT_r0" value="PK  Payment_ID" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#fef9c3;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=10;fontColor=#0f172a;fontStyle=5;align=left;spacingLeft=8;" vertex="1" parent="T_PAYMENT">
+          <mxGeometry y="28" width="260" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="T_PAYMENT_r1" value="    Amount" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=10;fontColor=#0f172a;align=left;spacingLeft=8;" vertex="1" parent="T_PAYMENT">
+          <mxGeometry y="52" width="260" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="T_PAYMENT_r2" value="    Payment_Method" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=10;fontColor=#0f172a;align=left;spacingLeft=8;" vertex="1" parent="T_PAYMENT">
+          <mxGeometry y="76" width="260" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="T_PAYMENT_r3" value="    Payment_Status" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=10;fontColor=#0f172a;align=left;spacingLeft=8;" vertex="1" parent="T_PAYMENT">
+          <mxGeometry y="100" width="260" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="T_PAYMENT_r4" value="    Tx_Timestamp" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=10;fontColor=#0f172a;align=left;spacingLeft=8;" vertex="1" parent="T_PAYMENT">
+          <mxGeometry y="124" width="260" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="T_PAYMENT_r5" value="FK  Session_ID (UNIQUE) -&gt; SESSION" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=10;fontColor=#0f172a;align=left;spacingLeft=8;" vertex="1" parent="T_PAYMENT">
+          <mxGeometry y="148" width="260" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="T_TELEM" value="CHARGER_TELEMETRY" style="shape=table;startSize=28;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=1;fontStyle=1;align=center;resizeLast=1;fillColor=#0f172a;fontColor=#ffffff;strokeColor=#0f172a;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="820" y="550" width="270" height="148" as="geometry" />
+        </mxCell>
+        <mxCell id="T_TELEM_r0" value="PK,FK Charger_ID -&gt; CHARGER" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#fef9c3;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=10;fontColor=#0f172a;fontStyle=5;align=left;spacingLeft=8;" vertex="1" parent="T_TELEM">
+          <mxGeometry y="28" width="270" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="T_TELEM_r1" value="PK  Recorded_At" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#fef9c3;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=10;fontColor=#0f172a;fontStyle=5;align=left;spacingLeft=8;" vertex="1" parent="T_TELEM">
+          <mxGeometry y="52" width="270" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="T_TELEM_r2" value="FK  Session_ID -&gt; CHARGING_SESSION" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=10;fontColor=#0f172a;align=left;spacingLeft=8;" vertex="1" parent="T_TELEM">
+          <mxGeometry y="76" width="270" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="T_TELEM_r3" value="    Sensor_Payload_JSONB (GIN)" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=10;fontColor=#0f172a;align=left;spacingLeft=8;" vertex="1" parent="T_TELEM">
+          <mxGeometry y="100" width="270" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="T_TELEM_r4" value="    Is_Anomaly_Flag" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=10;fontColor=#0f172a;align=left;spacingLeft=8;" vertex="1" parent="T_TELEM">
+          <mxGeometry y="124" width="270" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="FK1" value="User_ID" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0284c7;strokeWidth=1.4;fontSize=9;endArrow=classic;" edge="1" parent="1" source="T_PHONE" target="T_USER">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="FK2" value="User_ID" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0284c7;strokeWidth=1.4;fontSize=9;endArrow=classic;" edge="1" parent="1" source="T_VEHICLE" target="T_USER">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="FK3" value="Station_ID" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0284c7;strokeWidth=1.4;fontSize=9;endArrow=classic;" edge="1" parent="1" source="T_CHARGER" target="T_STATION">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="FK4" value="User_ID" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0284c7;strokeWidth=1.4;fontSize=9;endArrow=classic;" edge="1" parent="1" source="T_RES" target="T_USER">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="FK5" value="Charger_ID" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0284c7;strokeWidth=1.4;fontSize=9;endArrow=classic;" edge="1" parent="1" source="T_RES" target="T_CHARGER">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="FK6" value="Vehicle_ID" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0284c7;strokeWidth=1.4;fontSize=9;endArrow=classic;" edge="1" parent="1" source="T_SESSION" target="T_VEHICLE">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="FK7" value="Charger_ID" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0284c7;strokeWidth=1.4;fontSize=9;endArrow=classic;" edge="1" parent="1" source="T_SESSION" target="T_CHARGER">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="FK8" value="Session_ID (1:1)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0284c7;strokeWidth=1.4;fontSize=9;endArrow=classic;" edge="1" parent="1" source="T_PAYMENT" target="T_SESSION">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="FK9" value="Charger_ID" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0284c7;strokeWidth=1.4;fontSize=9;endArrow=classic;" edge="1" parent="1" source="T_TELEM" target="T_CHARGER">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="FK10" value="Session_ID" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0284c7;strokeWidth=1.4;fontSize=9;endArrow=classic;" edge="1" parent="1" source="T_TELEM" target="T_SESSION">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
