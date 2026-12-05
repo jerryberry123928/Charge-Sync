@@ -10,6 +10,5 @@ dist/
 
 # Environment & OS
 .env
-.env*
 .DS_Store
 *.tmp.html

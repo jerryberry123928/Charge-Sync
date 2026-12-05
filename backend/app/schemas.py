@@ -108,12 +108,14 @@ class SessionStart(BaseModel):
     vehicle_id: int = Field(gt=0)
     charger_id: int = Field(gt=0)
     start_time: Optional[datetime] = None
+    is_simulated: bool = True
+    reservation_id: Optional[int] = Field(default=None, gt=0)
 
 
 class SessionClose(BaseModel):
-    end_time: datetime
-    units_consumed_kwh: float = Field(ge=0)
-    rate_per_kwh: float = Field(default=18.0, gt=0)
+    end_time: Optional[datetime] = None
+    units_consumed_kwh: Optional[float] = Field(default=None, ge=0)
+    rate_per_kwh: Optional[float] = Field(default=None, gt=0)
     payment_method: Literal["UPI", "Credit Card", "Debit Card", "Wallet", "RFID"] = "UPI"
     payment_status: Literal["Pending", "Completed", "Failed", "Refunded"] = "Completed"
 
@@ -131,3 +133,8 @@ class TelemetryCreate(BaseModel):
     recorded_at: Optional[datetime] = None
     sensor_payload_jsonb: Dict[str, Any]
     is_anomaly_flag: bool = False
+
+
+class AssistantQueryRequest(BaseModel):
+    question: str = Field(min_length=1, max_length=600)
+    history: List[Dict[str, str]] = Field(default_factory=list)

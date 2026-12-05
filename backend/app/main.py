@@ -1,3 +1,4 @@
+import asyncio
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 import json
@@ -6,19 +7,24 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 import psycopg
-from fastapi import Depends, FastAPI, HTTPException, Query, status
+from fastapi import Depends, FastAPI, HTTPException, Query, WebSocket, WebSocketDisconnect, status
 from fastapi.middleware.cors import CORSMiddleware
 
-# Add ChargeSync root so we can import ai.demand_forecasting and ai.predictive_maintenance
+# Add ChargeSync root so we can import ai.* modules
 ROOT_DIR = Path(__file__).resolve().parents[2]
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
 from ai.demand_forecasting.forecaster import run_demand_forecast
+from ai.llm_assistant import LLMUnavailableError, get_llm_status, query_llm_assistant
 from ai.predictive_maintenance.anomaly_detector import run_predictive_maintenance
+from ai.recommendations import recommend_stations
 from app.config import CORS_ORIGINS
 from app.db import get_conn
+from app.metering import ingest_telemetry_reading, simulated_telemetry_worker
+from app.ws import hub
 from app.schemas import (
+    AssistantQueryRequest,
     ChargerCreate,
     ChargerStatusUpdate,
     LoginRequest,
@@ -115,7 +121,17 @@ def _ensure_demo_auth_accounts() -> None:
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     _ensure_demo_auth_accounts()
-    yield
+    stop_event = asyncio.Event()
+    worker_task = asyncio.create_task(simulated_telemetry_worker(stop_event, interval_seconds=5.0))
+    try:
+        yield
+    finally:
+        stop_event.set()
+        worker_task.cancel()
+        try:
+            await worker_task
+        except asyncio.CancelledError:
+            pass
 
 
 app = FastAPI(
@@ -141,6 +157,46 @@ def health_check():
             cur.execute("SELECT 1 AS ok")
             cur.fetchone()
     return {"status": "ok", "service": "ChargeSync API", "database": "PostgreSQL"}
+
+
+# =============================================================================
+# PUBLIC NETWORK OVERVIEW (read-only, aggregate data only — no personal data)
+# Powers the public landing page and station finder before sign-in.
+# =============================================================================
+@app.get("/api/public/overview")
+def public_overview():
+    with get_conn() as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                """
+                SELECT
+                    (SELECT COUNT(*) FROM STATION) AS total_stations,
+                    (SELECT COUNT(*) FROM CHARGER) AS total_chargers,
+                    (SELECT COUNT(*) FROM CHARGER WHERE Status = 'Available') AS available_chargers,
+                    (SELECT COALESCE(MAX(Max_Power_kW), 0)::FLOAT FROM CHARGER) AS max_power_kw,
+                    (SELECT COUNT(*) FROM CHARGING_SESSION WHERE End_Time IS NOT NULL) AS completed_sessions,
+                    (SELECT COALESCE(SUM(Units_Consumed_kWh), 0)::FLOAT FROM CHARGING_SESSION) AS total_energy_kwh
+                """
+            )
+            stats = cur.fetchone()
+            cur.execute(
+                """
+                SELECT Station_ID, Station_Name, Location, Total_Chargers,
+                       Available_Chargers, Occupied_Chargers, Unavailable_Chargers
+                FROM station_utilization
+                """
+            )
+            stations = cur.fetchall()
+            cur.execute(
+                """
+                SELECT Station_ID, MAX(Max_Power_kW)::FLOAT AS max_power_kw
+                FROM CHARGER GROUP BY Station_ID
+                """
+            )
+            power = {r["station_id"]: r["max_power_kw"] for r in cur.fetchall()}
+    for s in stations:
+        s["max_power_kw"] = power.get(s["station_id"], 0.0)
+    return {"stats": stats, "stations": stations}
 
 
 # =============================================================================
@@ -595,16 +651,19 @@ def update_charger_status(
                 if not row:
                     raise HTTPException(status_code=404, detail="Charger not found.")
             conn.commit()
+            hub.broadcast_sync("charger_status_changed", {"charger_id": charger_id, "status": payload.status})
             return row
     except psycopg.Error as exc:
         _handle_pg_error(exc)
 
 
 # =============================================================================
-# RESERVATIONS (With DB-level GiST Exclusion + Trigger Protection)
+# RESERVATIONS (With DB-level GiST Exclusion + Trigger Protection + RBAC)
 # =============================================================================
 @app.get("/api/reservations")
 def list_reservations(current_user: Dict[str, Any] = Depends(get_current_user)):
+    is_op = current_user.get("role") == "OPERATOR"
+    uid = int(current_user["user_id"])
     with get_conn() as conn:
         with conn.cursor() as cur:
             cur.execute(
@@ -618,8 +677,10 @@ def list_reservations(current_user: Dict[str, Any] = Depends(get_current_user)):
                 JOIN "USER" u ON u.User_ID = r.User_ID
                 JOIN CHARGER c ON c.Charger_ID = r.Charger_ID
                 JOIN STATION s ON s.Station_ID = c.Station_ID
+                WHERE (%s = TRUE OR r.User_ID = %s)
                 ORDER BY r.Start_Time DESC
-                """
+                """,
+                (is_op, uid),
             )
             return cur.fetchall()
 
@@ -694,8 +755,16 @@ def cancel_reservation(
     reservation_id: int,
     current_user: Dict[str, Any] = Depends(get_current_user),
 ):
+    is_op = current_user.get("role") == "OPERATOR"
+    uid = int(current_user["user_id"])
     with get_conn() as conn:
         with conn.cursor() as cur:
+            cur.execute("SELECT User_ID, Status FROM RESERVATION WHERE Reservation_ID = %s", (reservation_id,))
+            existing = cur.fetchone()
+            if not existing:
+                raise HTTPException(status_code=404, detail="Reservation not found.")
+            if not is_op and int(existing["user_id"]) != uid:
+                raise HTTPException(status_code=403, detail="You can only cancel your own reservations.")
             cur.execute(
                 """
                 UPDATE RESERVATION SET Status = 'Cancelled'
@@ -704,17 +773,18 @@ def cancel_reservation(
                 (reservation_id,),
             )
             row = cur.fetchone()
-            if not row:
-                raise HTTPException(status_code=404, detail="Reservation not found.")
         conn.commit()
+        hub.broadcast_sync("reservation_cancelled", {"reservation_id": reservation_id}, target_user_id=int(existing["user_id"]))
         return row
 
 
 # =============================================================================
-# CHARGING SESSIONS (Atomic Stored Procedures)
+# CHARGING SESSIONS (Atomic Stored Procedures + Server-Side RBAC & Metering)
 # =============================================================================
 @app.get("/api/sessions")
 def list_sessions(current_user: Dict[str, Any] = Depends(get_current_user)):
+    is_op = current_user.get("role") == "OPERATOR"
+    uid = int(current_user["user_id"])
     with get_conn() as conn:
         with conn.cursor() as cur:
             cur.execute(
@@ -723,23 +793,28 @@ def list_sessions(current_user: Dict[str, Any] = Depends(get_current_user)):
                     cs.*,
                     v.License_Plate,
                     v.Make_Model,
+                    v.User_ID AS owner_id,
                     c.Hardware_Model,
+                    c.Max_Power_kW::FLOAT AS max_power_kw,
                     s.Station_Name,
+                    COALESCE(s.Price_Per_kWh, cs.Applied_Tariff_INR, 18.0)::FLOAT AS price_per_kwh,
                     p.Payment_ID,
                     p.Amount AS paid_amount,
                     p.Payment_Status,
                     CASE
                         WHEN cs.End_Time IS NOT NULL
                         THEN ROUND(EXTRACT(EPOCH FROM (cs.End_Time - cs.Start_Time)) / 60.0, 1)
-                        ELSE NULL
+                        ELSE ROUND(EXTRACT(EPOCH FROM (NOW() - cs.Start_Time)) / 60.0, 1)
                     END AS duration_minutes
                 FROM CHARGING_SESSION cs
                 JOIN VEHICLE v ON v.Vehicle_ID = cs.Vehicle_ID
                 JOIN CHARGER c ON c.Charger_ID = cs.Charger_ID
                 JOIN STATION s ON s.Station_ID = c.Station_ID
                 LEFT JOIN PAYMENT p ON p.Session_ID = cs.Session_ID
+                WHERE (%s = TRUE OR v.User_ID = %s)
                 ORDER BY cs.Start_Time DESC
-                """
+                """,
+                (is_op, uid),
             )
             return cur.fetchall()
 
@@ -750,20 +825,38 @@ def start_session(
     current_user: Dict[str, Any] = Depends(get_current_user),
 ):
     start_ts = payload.start_time or datetime.now(timezone.utc)
+    is_op = current_user.get("role") == "OPERATOR"
+    uid = int(current_user["user_id"])
     try:
         with get_conn() as conn:
             with conn.cursor() as cur:
+                cur.execute("SELECT User_ID FROM VEHICLE WHERE Vehicle_ID = %s", (payload.vehicle_id,))
+                veh = cur.fetchone()
+                if not veh:
+                    raise HTTPException(status_code=404, detail="Vehicle not found.")
+                if not is_op and int(veh["user_id"]) != uid:
+                    raise HTTPException(status_code=403, detail="You can only start charging for your own vehicle.")
+
                 cur.execute(
-                    "SELECT sp_start_charging_session(%s, %s, %s) AS session_id",
-                    (payload.vehicle_id, payload.charger_id, start_ts),
+                    "SELECT sp_start_charging_session(%s, %s, %s, %s, %s) AS session_id",
+                    (
+                        payload.vehicle_id,
+                        payload.charger_id,
+                        start_ts,
+                        payload.is_simulated,
+                        payload.reservation_id,
+                    ),
                 )
                 session_id = cur.fetchone()["session_id"]
-                cur.execute(
-                    "SELECT * FROM CHARGING_SESSION WHERE Session_ID = %s",
-                    (session_id,),
-                )
+                cur.execute("SELECT * FROM CHARGING_SESSION WHERE Session_ID = %s", (session_id,))
                 row = cur.fetchone()
             conn.commit()
+            hub.broadcast_sync(
+                "session_started",
+                {"session_id": session_id, "charger_id": payload.charger_id, "is_simulated": payload.is_simulated},
+                target_user_id=int(veh["user_id"]),
+            )
+            hub.broadcast_sync("charger_status_changed", {"charger_id": payload.charger_id, "status": "Occupied"})
             return row
     except psycopg.Error as exc:
         _handle_pg_error(exc)
@@ -775,32 +868,69 @@ def close_session(
     payload: SessionClose,
     current_user: Dict[str, Any] = Depends(get_current_user),
 ):
+    is_op = current_user.get("role") == "OPERATOR"
+    uid = int(current_user["user_id"])
+    end_ts = payload.end_time or datetime.now(timezone.utc)
     try:
         with get_conn() as conn:
             with conn.cursor() as cur:
                 cur.execute(
+                    """
+                    SELECT cs.Charger_ID, cs.Units_Consumed_kWh::FLOAT AS metered_kwh,
+                           cs.Applied_Tariff_INR::FLOAT AS tariff, v.User_ID AS owner_id
+                    FROM CHARGING_SESSION cs
+                    JOIN VEHICLE v ON v.Vehicle_ID = cs.Vehicle_ID
+                    WHERE cs.Session_ID = %s
+                    """,
+                    (session_id,),
+                )
+                sess = cur.fetchone()
+                if not sess:
+                    raise HTTPException(status_code=404, detail="Charging session not found.")
+                if not is_op and int(sess["owner_id"]) != uid:
+                    raise HTTPException(status_code=403, detail="You can only stop your own charging session.")
+
+                # Drivers NEVER override the authoritative station tariff rate
+                effective_rate = payload.rate_per_kwh if (is_op and payload.rate_per_kwh is not None) else sess["tariff"]
+                # Server-metered energy is authoritative unless explicitly supplied (backward compat for tests/operators)
+                effective_kwh = payload.units_consumed_kwh if payload.units_consumed_kwh is not None else sess["metered_kwh"]
+
+                cur.execute(
                     "SELECT * FROM sp_close_session_and_bill(%s::INTEGER, %s::TIMESTAMPTZ, %s::NUMERIC, %s::NUMERIC, %s::VARCHAR, %s::VARCHAR)",
                     (
                         session_id,
-                        payload.end_time,
-                        payload.units_consumed_kwh,
-                        payload.rate_per_kwh,
+                        end_ts,
+                        effective_kwh,
+                        effective_rate,
                         payload.payment_method,
                         payload.payment_status,
                     ),
                 )
                 result = cur.fetchone()
             conn.commit()
+            hub.broadcast_sync(
+                "session_closed",
+                {
+                    "session_id": session_id,
+                    "charger_id": sess["charger_id"],
+                    "billed_amount": float(result["billed_amount"]),
+                    "units_kwh": float(result["units_kwh"]),
+                },
+                target_user_id=int(sess["owner_id"]),
+            )
+            hub.broadcast_sync("charger_status_changed", {"charger_id": sess["charger_id"], "status": "Available"})
             return result
     except psycopg.Error as exc:
         _handle_pg_error(exc)
 
 
 # =============================================================================
-# PAYMENTS
+# PAYMENTS (Server-Side RBAC Scoped)
 # =============================================================================
 @app.get("/api/payments")
 def list_payments(current_user: Dict[str, Any] = Depends(get_current_user)):
+    is_op = current_user.get("role") == "OPERATOR"
+    uid = int(current_user["user_id"])
     with get_conn() as conn:
         with conn.cursor() as cur:
             cur.execute(
@@ -815,8 +945,10 @@ def list_payments(current_user: Dict[str, Any] = Depends(get_current_user)):
                 JOIN VEHICLE v ON v.Vehicle_ID = cs.Vehicle_ID
                 JOIN CHARGER c ON c.Charger_ID = cs.Charger_ID
                 JOIN STATION s ON s.Station_ID = c.Station_ID
+                WHERE (%s = TRUE OR v.User_ID = %s)
                 ORDER BY p.Tx_Timestamp DESC
-                """
+                """,
+                (is_op, uid),
             )
             return cur.fetchall()
 
@@ -904,28 +1036,39 @@ def ingest_telemetry(
     payload: TelemetryCreate,
     current_user: Dict[str, Any] = Depends(get_current_user),
 ):
-    rec_at = payload.recorded_at or datetime.now(timezone.utc)
     try:
         with get_conn() as conn:
-            with conn.cursor() as cur:
-                cur.execute(
-                    """
-                    INSERT INTO CHARGER_TELEMETRY
-                        (Charger_ID, Recorded_At, Session_ID, Sensor_Payload_JSONB, Is_Anomaly_Flag)
-                    VALUES (%s, %s, %s, %s::jsonb, %s)
-                    RETURNING *
-                    """,
-                    (
-                        payload.charger_id,
-                        rec_at,
-                        payload.session_id,
-                        json.dumps(payload.sensor_payload_jsonb),
-                        payload.is_anomaly_flag,
-                    ),
-                )
-                row = cur.fetchone()
+            res = ingest_telemetry_reading(
+                conn,
+                charger_id=payload.charger_id,
+                session_id=payload.session_id,
+                recorded_at=payload.recorded_at,
+                sensor_payload_jsonb=payload.sensor_payload_jsonb,
+                is_anomaly_flag=payload.is_anomaly_flag,
+                is_simulated=bool(payload.sensor_payload_jsonb.get("source") == "simulated_meter"),
+            )
             conn.commit()
+            row = res["telemetry"]
+            hub.broadcast_sync(
+                "telemetry_tick",
+                {
+                    "charger_id": payload.charger_id,
+                    "session_id": res["session_id"],
+                    "power_kw": res["power_kw"],
+                    "cumulative_kwh": res["cumulative_kwh"],
+                    "is_anomaly_flag": row["is_anomaly_flag"],
+                },
+                target_user_id=res["owner_id"],
+            )
+            if row["is_anomaly_flag"]:
+                hub.broadcast_sync(
+                    "telemetry_alert",
+                    {"charger_id": payload.charger_id, "recorded_at": str(row["recorded_at"])},
+                    operator_only=True,
+                )
             return row
+    except ValueError as ve:
+        raise HTTPException(status_code=404, detail=str(ve))
     except psycopg.Error as exc:
         _handle_pg_error(exc)
 
@@ -969,3 +1112,355 @@ def get_report_views(current_user: Dict[str, Any] = Depends(get_current_user)):
         "daily_revenue": daily_rev,
         "charger_health_summary": charger_health,
     }
+
+
+# =============================================================================
+# PHASE 2–4: NETWORK MAP, LIVE ENERGY FLOW, RECOMMENDATIONS, ASSISTANT & ADMIN
+# =============================================================================
+@app.get("/api/stations/map")
+def get_stations_map(current_user: Dict[str, Any] = Depends(get_current_user)):
+    """Returns geographic station nodes with live chargers, connectors, tariffs, and predicted demand."""
+    with get_conn() as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                """
+                SELECT
+                    su.*,
+                    COALESCE(s.Latitude, 12.9716)::FLOAT AS latitude,
+                    COALESCE(s.Longitude, 77.5946)::FLOAT AS longitude,
+                    COALESCE(s.Price_Per_kWh, 18.0)::FLOAT AS price_per_kwh
+                FROM station_utilization su
+                JOIN STATION s ON s.Station_ID = su.Station_ID
+                ORDER BY su.Station_ID
+                """
+            )
+            stations = cur.fetchall()
+            cur.execute(
+                """
+                SELECT
+                    c.Charger_ID,
+                    c.Station_ID,
+                    c.Hardware_Model,
+                    c.Max_Power_kW::FLOAT AS max_power_kw,
+                    c.Status,
+                    COALESCE(c.Connector_Type, 'CCS2') AS connector_type,
+                    c.Failure_Prob_Score::FLOAT AS failure_prob_score
+                FROM CHARGER c
+                ORDER BY c.Charger_ID
+                """
+            )
+            chargers = cur.fetchall()
+
+    by_station: Dict[int, List[Dict[str, Any]]] = {}
+    for ch in chargers:
+        by_station.setdefault(ch["station_id"], []).append(ch)
+
+    for st in stations:
+        st_chs = by_station.get(st["station_id"], [])
+        st["chargers"] = st_chs
+        st["connector_types"] = sorted({c["connector_type"] for c in st_chs})
+        st["max_power_kw"] = max((c["max_power_kw"] for c in st_chs), default=0.0)
+        total = max(1, int(st["total_chargers"] or 0))
+        st["utilization_pct"] = round(((total - int(st["available_chargers"] or 0)) / total) * 100.0, 1)
+    return stations
+
+
+@app.get("/api/sessions/live-flow")
+def get_live_energy_flow(current_user: Dict[str, Any] = Depends(get_current_user)):
+    """Returns active charging sessions enriched with latest real JSONB telemetry for Station -> Charger -> Vehicle flow."""
+    with get_conn() as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                """
+                SELECT
+                    cs.Session_ID,
+                    cs.Start_Time,
+                    cs.Units_Consumed_kWh::FLOAT AS units_consumed_kwh,
+                    cs.Last_Power_kW::FLOAT AS last_power_kw,
+                    cs.Is_Simulated AS is_simulated,
+                    cs.Applied_Tariff_INR::FLOAT AS applied_tariff_inr,
+                    cs.Vehicle_ID,
+                    cs.Charger_ID,
+                    v.License_Plate,
+                    v.Make_Model,
+                    v.Battery_Cap_kWh::FLOAT AS battery_cap_kwh,
+                    v.Connector_Type,
+                    v.User_ID AS owner_id,
+                    c.Hardware_Model,
+                    c.Max_Power_kW::FLOAT AS max_power_kw,
+                    c.Status AS charger_status,
+                    c.Failure_Prob_Score::FLOAT AS failure_prob_score,
+                    s.Station_ID,
+                    s.Station_Name,
+                    COALESCE(cs.Applied_Tariff_INR, s.Price_Per_kWh, 18.0)::FLOAT AS price_per_kwh,
+                    t.Recorded_At AS last_telemetry_at,
+                    t.Power_kW::FLOAT AS telemetry_power_kw,
+                    (t.Sensor_Payload_JSONB ->> 'voltage')::FLOAT AS voltage,
+                    (t.Sensor_Payload_JSONB ->> 'current')::FLOAT AS current_amp,
+                    (t.Sensor_Payload_JSONB ->> 'temp_c')::FLOAT AS temp_c,
+                    t.Is_Anomaly_Flag AS telemetry_anomaly,
+                    t.Is_Simulated AS telemetry_simulated,
+                    t.Sensor_Payload_JSONB -> 'fault_codes' AS fault_codes
+                FROM CHARGING_SESSION cs
+                JOIN VEHICLE v ON v.Vehicle_ID = cs.Vehicle_ID
+                JOIN CHARGER c ON c.Charger_ID = cs.Charger_ID
+                JOIN STATION s ON s.Station_ID = c.Station_ID
+                LEFT JOIN LATERAL (
+                    SELECT Recorded_At, Power_kW, Sensor_Payload_JSONB, Is_Anomaly_Flag, Is_Simulated
+                    FROM CHARGER_TELEMETRY ct
+                    WHERE ct.Session_ID = cs.Session_ID
+                    ORDER BY ct.Recorded_At DESC
+                    LIMIT 1
+                ) t ON TRUE
+                WHERE cs.End_Time IS NULL
+                ORDER BY cs.Start_Time DESC
+                """
+            )
+            rows = cur.fetchall()
+
+    is_op = current_user.get("role") == "OPERATOR"
+    uid = int(current_user["user_id"])
+    if not is_op:
+        rows = [r for r in rows if int(r["owner_id"]) == uid]
+
+    now = datetime.now(timezone.utc)
+    for r in rows:
+        elapsed_min = max(0.1, (now - r["start_time"]).total_seconds() / 60.0)
+        metered_kwh = round(float(r["units_consumed_kwh"] or 0.0), 3)
+        live_kw = round(float(r["telemetry_power_kw"] or r["last_power_kw"] or 0.0), 2)
+        r["elapsed_minutes"] = round(elapsed_min, 1)
+        r["live_power_kw"] = live_kw
+        r["power_source"] = "simulated_meter" if r["is_simulated"] else ("hardware_telemetry" if r["last_telemetry_at"] else "awaiting_telemetry")
+        r["estimated_energy_kwh"] = metered_kwh
+        r["estimated_cost_inr"] = round(metered_kwh * float(r["price_per_kwh"]), 2)
+        r["progress_pct"] = round(min(100.0, (metered_kwh / max(1.0, float(r["battery_cap_kwh"]))) * 100.0), 1)
+    return {"active_count": len(rows), "sessions": rows}
+
+
+@app.get("/api/recommendations")
+def get_station_recommendations(
+    connector_type: Optional[str] = Query(default=None),
+    user_lat: float = Query(default=12.9352),
+    user_lng: float = Query(default=77.6245),
+    max_price: Optional[float] = Query(default=None, gt=0),
+    min_power_kw: Optional[float] = Query(default=None, gt=0),
+    current_user: Dict[str, Any] = Depends(get_current_user),
+):
+    with get_conn() as conn:
+        return recommend_stations(
+            conn,
+            connector_type=connector_type,
+            user_lat=user_lat,
+            user_lng=user_lng,
+            max_price=max_price,
+            min_power_kw=min_power_kw,
+        )
+
+
+@app.get("/api/assistant/status")
+def assistant_status(current_user: Dict[str, Any] = Depends(get_current_user)):
+    return get_llm_status()
+
+
+@app.post("/api/assistant/query")
+def query_charging_assistant(
+    payload: AssistantQueryRequest,
+    current_user: Dict[str, Any] = Depends(get_current_user),
+):
+    try:
+        with get_conn() as conn:
+            return query_llm_assistant(conn, payload.question, current_user, history=payload.history)
+    except LLMUnavailableError as exc:
+        raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail=str(exc))
+    except Exception as exc:
+        raise HTTPException(status_code=status.HTTP_502_BAD_GATEWAY, detail=f"LLM provider error: {exc}")
+
+
+@app.get("/api/analytics/extended")
+def get_extended_analytics(
+    station_id: Optional[int] = Query(default=None, gt=0),
+    current_user: Dict[str, Any] = Depends(require_operator),
+):
+    """Returns extended PostgreSQL reporting views: energy_by_user, reservation_statistics, telemetry_anomaly_summary."""
+    with get_conn() as conn:
+        with conn.cursor() as cur:
+            cur.execute("SELECT * FROM energy_by_user")
+            energy_users = cur.fetchall()
+            cur.execute(
+                "SELECT * FROM reservation_statistics WHERE (%s::INTEGER IS NULL OR Station_ID = %s::INTEGER)",
+                (station_id, station_id),
+            )
+            res_stats = cur.fetchall()
+            cur.execute("SELECT * FROM telemetry_anomaly_summary")
+            anom_summary = cur.fetchall()
+    return {
+        "energy_by_user": energy_users,
+        "reservation_statistics": res_stats,
+        "telemetry_anomaly_summary": anom_summary,
+    }
+
+
+@app.get("/api/ai/history")
+def get_ai_history(current_user: Dict[str, Any] = Depends(require_operator)):
+    """Returns persisted AI model runs (with MAE/RMSE), recent demand predictions, and maintenance assessments."""
+    with get_conn() as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                """
+                SELECT Run_ID, Task_Type, Model_Name, Model_Version, Training_Rows,
+                       MAE::FLOAT AS mae, RMSE::FLOAT AS rmse, R2_Score::FLOAT AS r2_score,
+                       Anomaly_Rate::FLOAT AS anomaly_rate, Notes, Executed_At
+                FROM AI_MODEL_RUN
+                ORDER BY Executed_At DESC
+                LIMIT 20
+                """
+            )
+            runs = cur.fetchall()
+
+            cur.execute(
+                """
+                SELECT a.Assessment_ID, a.Run_ID, a.Charger_ID, c.Hardware_Model, s.Station_Name,
+                       a.Health_Score::FLOAT AS health_score,
+                       a.Anomaly_Risk_Index::FLOAT AS anomaly_risk_index,
+                       a.Health_Status, a.Anomalies_Detected, a.Telemetry_Points,
+                       a.Explanation, a.Recommended_Action, a.Assessed_At
+                FROM AI_MAINTENANCE_ASSESSMENT a
+                JOIN CHARGER c ON c.Charger_ID = a.Charger_ID
+                JOIN STATION s ON s.Station_ID = c.Station_ID
+                WHERE a.Run_ID = (
+                    SELECT Run_ID FROM AI_MODEL_RUN
+                    WHERE Task_Type = 'PREDICTIVE_MAINTENANCE'
+                    ORDER BY Executed_At DESC LIMIT 1
+                )
+                ORDER BY a.Anomaly_Risk_Index DESC
+                """
+            )
+            latest_assessments = cur.fetchall()
+
+    return {"runs": runs, "latest_assessments": latest_assessments}
+
+
+@app.get("/api/admin/analytics")
+def get_admin_analytics(current_user: Dict[str, Any] = Depends(require_operator)):
+    """Comprehensive Operator/Admin Command Center analytics derived directly from PostgreSQL."""
+    with get_conn() as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                """
+                SELECT
+                    (SELECT COUNT(*) FROM STATION) AS total_stations,
+                    (SELECT COUNT(*) FROM CHARGER) AS total_chargers,
+                    (SELECT COUNT(*) FROM CHARGER WHERE Status = 'Available') AS available_chargers,
+                    (SELECT COUNT(*) FROM CHARGING_SESSION WHERE End_Time IS NULL) AS active_sessions,
+                    (SELECT COUNT(*) FROM CHARGING_SESSION WHERE End_Time IS NOT NULL) AS completed_sessions,
+                    (SELECT COALESCE(SUM(Units_Consumed_kWh), 0)::FLOAT FROM CHARGING_SESSION) AS total_energy_kwh,
+                    (SELECT COALESCE(SUM(Amount), 0)::FLOAT FROM PAYMENT WHERE Payment_Status = 'Completed') AS total_revenue,
+                    (SELECT COALESCE(AVG(Amount), 0)::FLOAT FROM PAYMENT WHERE Payment_Status = 'Completed') AS avg_revenue_per_session,
+                    (SELECT COUNT(*) FROM CHARGER_TELEMETRY WHERE Is_Anomaly_Flag = TRUE) AS total_anomalies
+                """
+            )
+            overview = cur.fetchone()
+            tot_ch = max(1, int(overview["total_chargers"] or 0))
+            overview["network_utilization_pct"] = round(
+                ((tot_ch - int(overview["available_chargers"] or 0)) / tot_ch) * 100.0, 1
+            )
+
+            cur.execute(
+                """
+                SELECT
+                    TO_CHAR(DATE_TRUNC('month', Tx_Timestamp), 'YYYY-MM') AS month_label,
+                    COUNT(*) AS transaction_count,
+                    COALESCE(SUM(Amount), 0)::FLOAT AS total_revenue
+                FROM PAYMENT
+                WHERE Payment_Status = 'Completed'
+                GROUP BY DATE_TRUNC('month', Tx_Timestamp)
+                ORDER BY DATE_TRUNC('month', Tx_Timestamp) ASC
+                """
+            )
+            monthly_revenue = cur.fetchall()
+
+            cur.execute(
+                """
+                SELECT
+                    s.Station_ID,
+                    s.Station_Name,
+                    COUNT(p.Payment_ID) AS session_count,
+                    COALESCE(SUM(p.Amount), 0)::FLOAT AS total_revenue,
+                    COALESCE(SUM(cs.Units_Consumed_kWh), 0)::FLOAT AS total_energy_kwh
+                FROM STATION s
+                LEFT JOIN CHARGER c ON c.Station_ID = s.Station_ID
+                LEFT JOIN CHARGING_SESSION cs ON cs.Charger_ID = c.Charger_ID
+                LEFT JOIN PAYMENT p ON p.Session_ID = cs.Session_ID AND p.Payment_Status = 'Completed'
+                GROUP BY s.Station_ID, s.Station_Name
+                ORDER BY total_revenue DESC
+                """
+            )
+            revenue_by_station = cur.fetchall()
+
+            cur.execute(
+                """
+                SELECT
+                    DATE(Start_Time) AS day,
+                    COUNT(*) AS session_count,
+                    COALESCE(SUM(Units_Consumed_kWh), 0)::FLOAT AS energy_kwh
+                FROM CHARGING_SESSION
+                GROUP BY DATE(Start_Time)
+                ORDER BY day ASC
+                """
+            )
+            session_trends = cur.fetchall()
+
+            cur.execute(
+                """
+                SELECT Status, COUNT(*) AS count
+                FROM RESERVATION
+                GROUP BY Status
+                ORDER BY count DESC
+                """
+            )
+            reservation_breakdown = cur.fetchall()
+
+            cur.execute(
+                """
+                SELECT
+                    CASE
+                        WHEN Failure_Prob_Score >= 0.65 THEN 'Critical'
+                        WHEN Failure_Prob_Score >= 0.35 THEN 'Warning'
+                        ELSE 'Healthy'
+                    END AS band,
+                    COUNT(*) AS count
+                FROM CHARGER
+                GROUP BY band
+                """
+            )
+            health_distribution = cur.fetchall()
+
+    return {
+        "overview": overview,
+        "monthly_revenue": monthly_revenue,
+        "revenue_by_station": revenue_by_station,
+        "session_trends": session_trends,
+        "reservation_breakdown": reservation_breakdown,
+        "health_distribution": health_distribution,
+    }
+
+
+@app.websocket("/ws/live")
+async def websocket_live_updates(ws: WebSocket, token: Optional[str] = Query(default=None)):
+    client = await hub.authenticate_and_connect(ws, token)
+    if client is None:
+        return
+    try:
+        await ws.send_json(
+            {
+                "event": "connected",
+                "timestamp": datetime.now(timezone.utc).isoformat(),
+                "payload": {"role": client.role},
+            }
+        )
+        while True:
+            await ws.receive_text()
+    except WebSocketDisconnect:
+        hub.disconnect(client)
+    except Exception:
+        hub.disconnect(client)

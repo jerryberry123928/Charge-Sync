@@ -169,3 +169,17 @@ def test_full_chargesync_workflow():
         pm = client.post("/api/ai/predictive-maintenance?persist=true", headers=op_headers)
         assert pm.status_code == 200, pm.text
         assert len(pm.json()["chargers"]) >= 1
+
+
+def test_public_overview_is_open_and_has_no_personal_data():
+    with TestClient(app) as client:
+        res = client.get("/api/public/overview")
+        assert res.status_code == 200, res.text
+        body = res.json()
+        assert body["stats"]["total_stations"] >= 4
+        assert body["stats"]["max_power_kw"] > 0
+        assert len(body["stations"]) >= 4
+        station = body["stations"][0]
+        assert {"station_name", "location", "available_chargers", "max_power_kw"} <= set(station)
+        flat = str(body).lower()
+        assert "@" not in flat and "email" not in flat
